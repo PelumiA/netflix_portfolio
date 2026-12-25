@@ -272,6 +272,101 @@
   }
 }
 
+/* Isometric room with a walking route */
+.art--room {
+  background: linear-gradient(140deg, hsl(var(--h) 60% 34%), hsl(calc(var(--h) + 30) 60% 18%));
+}
+.art--room .thumb__text {
+  max-width: 44%;
+}
+.art__room {
+  position: absolute;
+  right: 3cqw;
+  width: 58cqw;
+  overflow: visible;
+}
+.art__floor {
+  fill: hsl(var(--h) 45% 88%);
+}
+.art__wall {
+  fill: hsl(var(--h) 45% 70%);
+}
+.art__wall--side {
+  fill: hsl(var(--h) 40% 58%);
+}
+.art__divider {
+  fill: hsl(var(--h) 45% 78% / 0.9);
+}
+.art__route {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 1.6;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+}
+.art__room circle {
+  fill: var(--accent);
+}
+.thumb:hover .art__route {
+  animation: art-draw 1.4s ease;
+}
+
+/* Race splits */
+.art--splits {
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: space-between;
+  padding: 7cqw 8cqw 0;
+  background: #111;
+}
+.art--splits .thumb__text {
+  text-shadow: none;
+}
+.art--splits .art__corner {
+  color: hsl(var(--h) 95% 58%);
+}
+.art__splits {
+  display: flex;
+  align-items: flex-end;
+  gap: 1cqw;
+  height: 28cqw;
+}
+.art__splits i {
+  flex: 1;
+  background: #fff;
+}
+.art__splits i:nth-child(even) {
+  background: hsl(var(--h) 95% 58%);
+}
+
+/* A printed label */
+.art--qr {
+  justify-content: space-between;
+  background: hsl(var(--h) 80% 56%);
+}
+.art--qr .thumb__text {
+  max-width: 48%;
+  color: hsl(var(--h) 80% 10%);
+  text-shadow: none;
+}
+.art__sticker {
+  display: grid;
+  grid-template-columns: repeat(15, 1fr);
+  width: 37cqw;
+  aspect-ratio: 1;
+  padding: 3cqw;
+  border-radius: 2cqw;
+  background: #fff;
+  transform: rotate(5deg);
+  transition: transform 0.3s ease;
+}
+.thumb:hover .art__sticker {
+  transform: none;
+}
+.art__sticker .on {
+  background: #111;
+}
+
 /* A tiny game of Pong */
 .art--pong {
   background: linear-gradient(#fff, #fff) center / 0.8cqw 100% no-repeat, #0a0a0a;
