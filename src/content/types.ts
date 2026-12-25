@@ -17,7 +17,7 @@ export interface Media {
 
 /** Scene painted on a generated thumbnail. Without one, it's a gradient with a big icon. */
 export type ThumbArt =
-  | { style: 'photo' | 'badge' | 'uptime' | 'lock' | 'pong' }
+  | { style: 'photo' | 'badge' | 'uptime' | 'lock' | 'pong' | 'room' | 'splits' | 'qr' }
   | { style: 'stat'; value: string; label: string }
   | { style: 'terminal'; lines: string[] }
   | { style: 'chat'; messages: string[] }
