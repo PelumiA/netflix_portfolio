@@ -15,6 +15,15 @@ export interface Media {
   poster?: string;
 }
 
+/** Scene painted on a generated thumbnail. Without one, it's a gradient with a big icon. */
+export type ThumbArt =
+  | { style: 'photo' | 'badge' | 'uptime' | 'lock' | 'pong' }
+  | { style: 'stat'; value: string; label: string }
+  | { style: 'terminal'; lines: string[] }
+  | { style: 'chat'; messages: string[] }
+  | { style: 'steps'; steps: string[] }
+  | { style: 'mosaic'; round?: boolean };
+
 export interface Video {
   slug: string;
   title: string;
@@ -28,6 +37,7 @@ export interface Video {
   icon: IconName;
   /** Hue (0-360) for the generated thumbnail and the ambient glow. */
   hue: number;
+  art?: ThumbArt;
   /** Optional real thumbnail image; the generated one is used otherwise. */
   thumbnail?: string;
   media?: Media;

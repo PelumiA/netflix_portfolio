@@ -1,8 +1,9 @@
 import { useEffect, useRef, useState } from 'react';
 import type { IconName } from '../content/icons';
 import { icons } from '../content/icons';
-import type { Media } from '../content/types';
+import type { Media, ThumbArt as Art } from '../content/types';
 import { track } from '../lib/analytics';
+import ThumbArt from './ThumbArt';
 import './Thumbnail.css';
 
 interface Props {
@@ -13,6 +14,7 @@ interface Props {
   badge?: string;
   image?: string;
   media?: Media;
+  art?: Art;
   /** Play a muted preview loop while hovered (or mostly on screen on touch devices). */
   preview?: boolean;
   size?: 'card' | 'player' | 'small';
@@ -22,10 +24,10 @@ const touch = typeof window !== 'undefined' && window.matchMedia('(hover: none)'
 const reducedMotion = typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /**
- * Generated thumbnail art: gradient + oversized icon + bold caption.
+ * Generated thumbnail art: a themed scene (`art`), or gradient + oversized icon + bold caption.
  * Swapped for the real image when `image` is set, with an mp4 preview on hover.
  */
-export default function Thumbnail({ slug, hue, icon, text, badge, image, media, preview, size = 'card' }: Props) {
+export default function Thumbnail({ slug, hue, icon, text, badge, image, media, art, preview, size = 'card' }: Props) {
   const Icon = icons[icon];
   const ref = useRef<HTMLDivElement>(null);
   const [playing, setPlaying] = useState(false);
@@ -53,6 +55,10 @@ export default function Thumbnail({ slug, hue, icon, text, badge, image, media, 
     >
       {image ? (
         <img className="thumb__img" src={image} alt="" loading="lazy" />
+      ) : art ? (
+        <div aria-hidden="true">
+          <ThumbArt art={art} icon={Icon} text={text} />
+        </div>
       ) : (
         <div className="thumb__art" aria-hidden="true">
           <Icon className="thumb__icon" />

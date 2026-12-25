@@ -48,7 +48,6 @@
   color: #fff;
   text-transform: uppercase;
   text-shadow: 0 0.06em 0 hsl(var(--h) 80% 30%), 0 0.12em 0.3em rgba(0, 0, 0, 0.5);
-  -webkit-text-stroke: 0.015em rgba(0, 0, 0, 0.35);
 }
 .thumb__img {
   position: absolute;

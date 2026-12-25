@@ -6,7 +6,11 @@ export const channel = {
   handle: '@pelumiade',
   title: 'Cloud Engineer / Solutions Architect',
   location: 'Houston, TX',
-  avatar: '/media/headshot.png',
+  avatar: '/media/avatar.webp',
+  /** Outlined photo cutout used on "photo" thumbnails. */
+  cutout: '/media/cutout.webp',
+  /** Slug of the video shown big at the top of Home. */
+  featured: 'optafi-iac-engineer',
   email: 'pelumi.adeni@gmail.com',
   linkedin: 'https://www.linkedin.com/in/pelumiade/',
   resume: 'https://drive.google.com/file/d/1UzN2bscQkproJW3SqfGbUtmr0u6ib9hF/view?usp=sharing',

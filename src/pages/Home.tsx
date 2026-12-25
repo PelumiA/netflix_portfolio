@@ -2,10 +2,11 @@ import { useMemo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { MdBolt } from 'react-icons/md';
 import VideoCard from '../components/VideoCard';
+import Featured from '../components/Featured';
 import PreRoll from '../components/PreRoll';
 import ShortCard from '../components/ShortCard';
-import { videos } from '../content/videos';
-import { shorts } from '../content/channel';
+import { videoBySlug, videos } from '../content/videos';
+import { channel, shorts } from '../content/channel';
 import type { Video, VideoKind } from '../content/types';
 import { useCounters, type CounterKey } from '../lib/api';
 import { track } from '../lib/analytics';
@@ -20,6 +21,8 @@ const kindChips: { label: string; kind: VideoKind }[] = [
   { label: 'Education', kind: 'education' },
 ];
 const tagChips = ['AWS', 'Azure', 'Terraform', 'Kubernetes', 'Python', 'Research', 'Security'];
+
+const featured = videoBySlug.get(channel.featured);
 
 function haystack(v: Video) {
   return [v.title, v.org, v.summary, ...v.tags, ...v.bullets].join(' ').toLowerCase();
@@ -54,6 +57,7 @@ export default function Home() {
 
   const views = (slug: string) => counters?.[`views:${slug}`];
   const showShelf = !q && chip === 'All';
+  const feed = showShelf ? list.filter((v) => v !== featured) : list;
 
   return (
     <div className="home">
@@ -66,6 +70,7 @@ export default function Home() {
       </div>
 
       <div className="page">
+        {showShelf && featured && <Featured video={featured} />}
         {!q && <PreRoll />}
         {q && (
           <p className="home__results">
@@ -75,7 +80,7 @@ export default function Home() {
         {list.length === 0 && <p className="muted">Nothing here yet. Try another search, or check out the Shorts for skills.</p>}
 
         <div className="grid">
-          {list.slice(0, showShelf ? 8 : undefined).map((v) => (
+          {feed.slice(0, showShelf ? 8 : undefined).map((v) => (
             <VideoCard key={v.slug} video={v} views={views(v.slug)} from="home" />
           ))}
         </div>
@@ -93,7 +98,7 @@ export default function Home() {
               </div>
             </section>
             <div className="grid">
-              {list.slice(8).map((v) => (
+              {feed.slice(8).map((v) => (
                 <VideoCard key={v.slug} video={v} views={views(v.slug)} from="home" />
               ))}
             </div>

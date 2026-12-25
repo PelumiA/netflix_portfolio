@@ -30,6 +30,7 @@ export default function VideoCard({ video, views, layout = 'grid', from }: { vid
         badge={video.durationLabel}
         image={video.thumbnail}
         media={video.media}
+        art={video.art}
         preview
         size={layout === 'row' ? 'small' : 'card'}
       />
@@ -43,7 +44,7 @@ export default function VideoCard({ video, views, layout = 'grid', from }: { vid
             </span>
             <span>
               {kindLabel[video.kind]}
-              {views !== undefined && ` • ${compact(views)} views`} • {yearsAgo(video.year)}
+              {!!views && ` • ${compact(views)} view${views === 1 ? '' : 's'}`} • {yearsAgo(video.year)}
             </span>
           </div>
         </div>

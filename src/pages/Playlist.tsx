@@ -20,7 +20,7 @@ export default function Playlist() {
   return (
     <div className="playlist">
       <header className="playlist__hero" style={{ '--h': first.hue } as React.CSSProperties}>
-        <Thumbnail slug={first.slug} hue={first.hue} icon={first.icon} text={first.thumbText} />
+        <Thumbnail slug={first.slug} hue={first.hue} icon={first.icon} text={first.thumbText} art={first.art} />
         <h1>{meta.title}</h1>
         <p className="playlist__by">
           <img className="avatar" src={channel.avatar} width={24} height={24} alt="" /> by {channel.name}

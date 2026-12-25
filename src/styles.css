@@ -175,7 +175,7 @@ video {
   border-radius: 50%;
   object-fit: cover;
   flex-shrink: 0;
-  background: var(--bg-raised);
+  background: linear-gradient(160deg, #ffb48f, var(--accent));
 }
 
 .muted {

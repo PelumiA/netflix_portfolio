@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
-import { MdMail, MdChevronRight, MdLocationOn, MdCalendarToday, MdPlaylistPlay, MdDescription } from 'react-icons/md';
+import { MdCloud, MdMail, MdChevronRight, MdLocationOn, MdCalendarToday, MdPlaylistPlay, MdDescription } from 'react-icons/md';
 import { FaLinkedin } from 'react-icons/fa';
 import SubscribeButton from '../components/SubscribeButton';
 import VideoCard from '../components/VideoCard';
@@ -33,7 +33,12 @@ export default function Channel() {
   return (
     <div className="channel">
       <div className="channel__banner">
-        <span>{channel.tagline}</span>
+        <p>I make clouds behave.</p>
+        <div className="channel__clouds" aria-hidden="true">
+          {Array.from({ length: 14 }, (_, i) => (
+            <MdCloud key={i} />
+          ))}
+        </div>
       </div>
 
       <header className="channel__head">
@@ -102,7 +107,7 @@ function HomeTab({ views }: { views: (slug: string) => number | undefined }) {
     <>
       <section className="trailer">
         <Link to={`/watch/${trailer.slug}`} className="trailer__thumb" onClick={() => track('video_open', { slug: trailer.slug, from: 'channel_trailer' })}>
-          <Thumbnail slug={trailer.slug} hue={trailer.hue} icon={trailer.icon} text={trailer.thumbText} badge={trailer.durationLabel} />
+          <Thumbnail slug={trailer.slug} hue={trailer.hue} icon={trailer.icon} text={trailer.thumbText} badge={trailer.durationLabel} art={trailer.art} />
         </Link>
         <div>
           <h2 className="trailer__title">Hi, I'm Pelumi 👋</h2>
@@ -169,7 +174,7 @@ function PlaylistsTab() {
         return (
           <Link key={id} to={`/playlist/${id}`} className="pcard">
             <div className="pcard__stack">
-              <Thumbnail slug={first.slug} hue={first.hue} icon={first.icon} text={first.thumbText} />
+              <Thumbnail slug={first.slug} hue={first.hue} icon={first.icon} text={first.thumbText} art={first.art} />
               <span className="pcard__count">
                 <MdPlaylistPlay /> {items.length} videos
               </span>
