@@ -9,6 +9,7 @@ import { useChannel } from './ChannelContext';
 import { channel, playlists } from '../content/channel';
 import { track, trackPageView } from '../lib/analytics';
 import ContactSheet from '../components/ContactSheet';
+import Intro from '../components/Intro';
 import Logo from '../components/Logo';
 import './Shell.css';
 
@@ -137,6 +138,7 @@ export default function Shell() {
 
       <BottomNav />
       <ContactSheet />
+      <Intro />
       <div className={`toast ${toast ? 'toast--show' : ''}`} role="status" aria-live="polite">
         {toast}
       </div>

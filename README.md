@@ -7,6 +7,7 @@ A personal portfolio laid out like a video platform:
 - **Subscribe** opens a contact sheet.
 - **Like** counts are real.
 - **Comments** on each video, plus a channel **Guestbook**, update live.
+- A short **intro** plays when a session starts on Home. Open `/?intro` to replay it.
 - Watch pages play real demo clips. When a video has none, they play an animated highlight reel of its chapters.
 
 Built with Vite, React 18 and TypeScript. Vercel Functions and Neon Postgres provide the live bits, and Google Analytics 4 tracks events.
@@ -38,7 +39,7 @@ For deployment, set the same variables in Vercel → Project → Settings → En
 
 ## Analytics events
 
-GA4 receives a `page_view` on every route change. It also gets these events: `video_open`, `preview_play`, `video_play`, `chapter_click`, `like`, `subscribe`, `contact_open`, `contact_submit`, `comment_post`, `share`, `chip_filter`, `search`, `resume_download`, `skip_ad` and `short_view`. Each one carries `slug`, `source` or `from` parameters, so you can see where interactions come from. Shared links carry `utm_source=share&utm_medium=<method>`.
+GA4 receives a `page_view` on every route change. It also gets these events: `video_open`, `preview_play`, `video_play`, `chapter_click`, `like`, `subscribe`, `contact_open`, `contact_submit`, `comment_post`, `share`, `chip_filter`, `search`, `resume_download`, `skip_ad`, `skip_intro` and `short_view`. Each one carries `slug`, `source` or `from` parameters, so you can see where interactions come from. Shared links carry `utm_source=share&utm_medium=<method>`.
 
 ---
 
