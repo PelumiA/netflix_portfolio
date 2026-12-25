@@ -10,6 +10,12 @@ export interface Comment {
   hearted: boolean;
 }
 
+export interface Contributions {
+  total: number;
+  /** Oldest first, one entry per day. Level is GitHub's 0-4 shade. */
+  days: { date: string; count: number; level: number }[];
+}
+
 export type CounterKey = `views:${string}` | `likes:${string}` | 'subs';
 
 export class ApiError extends Error {}
@@ -34,6 +40,7 @@ export const api = {
     request<{ counters: Record<string, number> }>(`/api/counters?keys=${encodeURIComponent(keys.join(','))}`),
   bump: (key: CounterKey, delta: 1 | -1) =>
     request<{ value: number }>('/api/counters', { method: 'POST', body: JSON.stringify({ key, delta }) }),
+  contributions: () => request<Contributions>('/api/contributions'),
   contact: (body: { name: string; email: string; message: string; website: string }) =>
     request<{ ok: true }>('/api/contact', { method: 'POST', body: JSON.stringify(body) }),
   moderate: (id: number, token: string, patch: { pinned?: boolean; hearted?: boolean; hidden?: boolean }) =>
