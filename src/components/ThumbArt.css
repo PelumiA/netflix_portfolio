@@ -1,0 +1,345 @@
+.art {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  padding: 0 8cqw;
+  overflow: hidden;
+  color: #fff;
+}
+.art__corner {
+  position: absolute;
+  top: 6cqw;
+  right: 6cqw;
+  width: 11cqw;
+  height: 11cqw;
+}
+
+/* Photo sticker over a comic-style burst */
+.art--photo {
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 3cqw;
+  background:
+    radial-gradient(circle at 74% 60%, transparent, hsl(var(--h) 70% 22% / 0.75) 75%),
+    repeating-conic-gradient(from 4deg at 74% 60%, hsl(var(--h) 75% 58%) 0 9deg, hsl(var(--h) 72% 48%) 9deg 18deg);
+}
+.art--photo .thumb__text {
+  max-width: 54%;
+  z-index: 1;
+}
+.art__cutout {
+  position: absolute;
+  right: -3cqw;
+  bottom: 0;
+  height: 97%;
+  transform-origin: 50% 100%;
+  transition: transform 0.35s cubic-bezier(0.3, 1.6, 0.6, 1);
+}
+.thumb:hover .art__cutout {
+  transform: scale(1.05) rotate(-2deg);
+}
+.art__logo {
+  width: 9cqw;
+  height: 9cqw;
+}
+
+/* One huge number on a bright field */
+.art--stat {
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  background: hsl(var(--h) 85% 62%);
+  color: hsl(var(--h) 70% 12%);
+}
+.art__value {
+  font-size: 31cqw;
+  font-weight: 900;
+  line-height: 0.85;
+  letter-spacing: -0.05em;
+}
+.art__label {
+  margin-top: 2.5cqw;
+  max-width: 78%;
+  font-size: 6cqw;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+/* Certification seal on paper */
+.art--badge {
+  gap: 6cqw;
+  background: linear-gradient(110deg, hsl(var(--h) 60% 94%), hsl(var(--h) 55% 84%));
+  color: hsl(var(--h) 60% 18%);
+}
+.art__seal {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 32cqw;
+  height: 32cqw;
+  border: 1.4cqw solid #fff;
+  border-radius: 50%;
+  outline: 0.8cqw dashed hsl(var(--h) 65% 42%);
+  background: hsl(var(--h) 65% 42%);
+  color: #fff;
+  font-size: 16cqw;
+  transition: transform 0.5s ease;
+}
+.thumb:hover .art__seal {
+  transform: rotate(12deg);
+}
+.art__badge-text {
+  font-size: 6.8cqw;
+  font-weight: 900;
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+}
+.art__badge-text small {
+  display: block;
+  margin-bottom: 1.5cqw;
+  font-size: 4.2cqw;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+
+/* Terminal window */
+.art--terminal {
+  padding: 6cqw 6cqw 0;
+  align-items: stretch;
+  background: hsl(var(--h) 65% 55%);
+}
+.art__window {
+  display: flex;
+  flex-direction: column;
+  gap: 1.6cqw;
+  width: 100%;
+  padding: 5cqw;
+  border-radius: 2.5cqw 2.5cqw 0 0;
+  background: #14161b;
+  color: #d7dce5;
+}
+.art__window code {
+  font-family: ui-monospace, 'Cascadia Code', Consolas, monospace;
+  font-size: 5cqw;
+  line-height: 1.2;
+  white-space: pre;
+}
+.art__window .art__prompt {
+  color: hsl(var(--h) 85% 72%);
+}
+
+/* Chat thread */
+.art--chat {
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 2.5cqw;
+  background: linear-gradient(140deg, hsl(var(--h) 45% 30%), hsl(var(--h) 50% 16%));
+}
+.art__bubble {
+  max-width: 74%;
+  padding: 2.4cqw 4cqw;
+  border-radius: 4.5cqw 4.5cqw 4.5cqw 1cqw;
+  background: #fff;
+  color: #16181d;
+  font-size: 5.4cqw;
+  font-weight: 600;
+  line-height: 1.2;
+}
+.art__bubble:nth-of-type(even) {
+  align-self: flex-end;
+  border-radius: 4.5cqw 4.5cqw 1cqw 4.5cqw;
+  background: var(--accent);
+  color: #1d0a02;
+}
+
+/* Pipeline stages */
+.art--steps {
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 6cqw;
+  background: linear-gradient(120deg, hsl(var(--h) 70% 42%), hsl(calc(var(--h) - 40) 70% 34%));
+}
+.art__steps {
+  display: flex;
+  gap: 1.5cqw;
+}
+.art__steps span {
+  padding: 2cqw 3cqw 2cqw 5cqw;
+  background: #fff;
+  color: hsl(var(--h) 70% 25%);
+  font-size: 4.2cqw;
+  font-weight: 700;
+  clip-path: polygon(0 0, calc(100% - 2.4cqw) 0, 100% 50%, calc(100% - 2.4cqw) 100%, 0 100%, 2.4cqw 50%);
+}
+
+/* Generative tiles / cells */
+.art--mosaic {
+  justify-content: center;
+  padding: 0;
+  background: #101014;
+}
+.art__tiles {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template: repeat(6, 1fr) / repeat(10, 1fr);
+}
+.art__tiles i {
+  background: linear-gradient(
+    calc(var(--t) * 3.6deg),
+    hsl(calc(var(--h) + var(--t) * 2.4) 85% 62%) 50%,
+    hsl(calc(var(--h) + var(--t) * 2.4 + 60) 80% 45%) 50%
+  );
+}
+.art--cells .art__tiles {
+  background: hsl(var(--h) 60% 14%);
+}
+.art--cells .art__tiles i {
+  margin: calc(var(--t) * 0.018cqw);
+  border: 0.7cqw solid hsl(var(--h) 60% 65%);
+  border-radius: 50%;
+  background: radial-gradient(circle at 40% 40%, hsl(var(--h) 70% 75%) 22%, hsl(var(--h) 60% 32%) 26%);
+}
+.art__stamp {
+  position: relative;
+  padding: 2cqw 5cqw;
+  background: #fff;
+  color: #101014;
+  font-size: 12cqw;
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  transform: rotate(-6deg);
+  transition: transform 0.3s ease;
+}
+.thumb:hover .art__stamp {
+  transform: rotate(-2deg) scale(1.04);
+}
+
+/* Status page */
+.art--uptime {
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 6cqw;
+  background: linear-gradient(150deg, hsl(var(--h) 60% 20%), hsl(var(--h) 60% 11%));
+}
+.art__bars {
+  display: flex;
+  gap: 1cqw;
+  width: 100%;
+  height: 14cqw;
+}
+.art__bars i {
+  flex: 1;
+  border-radius: 0.6cqw;
+  background: #3ddc84;
+}
+
+/* Pattern lock */
+.art--lock {
+  background: linear-gradient(140deg, hsl(var(--h) 45% 26%), hsl(calc(var(--h) + 40) 50% 13%));
+}
+.art--lock .thumb__text {
+  max-width: 52%;
+}
+.art__pattern {
+  position: absolute;
+  right: 9cqw;
+  width: 34cqw;
+  height: 34cqw;
+  overflow: visible;
+  fill: #fff;
+}
+.art__pattern polyline {
+  fill: none;
+  stroke: hsl(var(--h) 85% 65%);
+  stroke-width: 6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+}
+.thumb:hover .art__pattern polyline {
+  animation: art-draw 1.2s ease;
+}
+@keyframes art-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+
+/* A tiny game of Pong */
+.art--pong {
+  background: linear-gradient(#fff, #fff) center / 0.8cqw 100% no-repeat, #0a0a0a;
+}
+.art--pong::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(#0a0a0a 0 3cqw, transparent 3cqw 6cqw);
+}
+.art__score {
+  position: absolute;
+  top: 4cqw;
+  left: 0;
+  right: 0;
+  text-align: center;
+  font: 700 14cqw/1 ui-monospace, Consolas, monospace;
+  word-spacing: 10cqw;
+}
+.art__paddle {
+  position: absolute;
+  left: 6cqw;
+  top: 24cqw;
+  width: 2.4cqw;
+  height: 14cqw;
+  background: #fff;
+  animation: art-paddle 2.4s ease-in-out infinite alternate;
+}
+.art__paddle--right {
+  left: auto;
+  right: 6cqw;
+  animation-direction: alternate-reverse;
+}
+.art__ball {
+  position: absolute;
+  left: 9cqw;
+  top: 30cqw;
+  width: 3cqw;
+  height: 3cqw;
+  background: var(--accent);
+  animation: art-ball 2.4s linear infinite alternate;
+}
+@keyframes art-paddle {
+  to {
+    transform: translateY(12cqw);
+  }
+}
+@keyframes art-ball {
+  50% {
+    transform: translate(40cqw, 20cqw);
+  }
+  to {
+    transform: translate(79cqw, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .art * {
+    animation: none !important;
+  }
+}
+
+/* The badge is relatively bigger on small thumbnails, so lift the art clear of it. */
+.thumb--small :is(.art--chat, .art--steps, .art--lock) {
+  padding-bottom: 14cqw;
+}
+.thumb--small .art__pattern {
+  top: 6cqw;
+  width: 28cqw;
+  height: 28cqw;
+}
