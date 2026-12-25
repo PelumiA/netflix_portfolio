@@ -13,6 +13,7 @@ export const channel = {
   featured: 'optafi-iac-engineer',
   email: 'pelumi.adeni@gmail.com',
   linkedin: 'https://www.linkedin.com/in/pelumiade/',
+  github: 'https://github.com/PelumiA',
   resume: 'https://drive.google.com/file/d/1UzN2bscQkproJW3SqfGbUtmr0u6ib9hF/view?usp=sharing',
   joined: 2012,
   tagline: '10+ years making clouds behave. AWS • Azure • Terraform • Kubernetes.',

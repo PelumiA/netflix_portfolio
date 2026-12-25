@@ -1,0 +1,66 @@
+.contrib__scroll {
+  position: relative; /* contains the sr-only table */
+  overflow-x: auto;
+  scrollbar-width: thin;
+  padding-bottom: 8px;
+}
+.contrib__grid {
+  display: grid;
+  min-width: max-content;
+}
+.contrib__month {
+  grid-row: 1;
+  height: 20px;
+  padding-left: 1px;
+  font-size: 12px;
+  color: var(--fg-muted);
+}
+/* The hit area includes the gap, so the readout never flickers between days. */
+.contrib__hit {
+  min-width: 13px;
+  padding: 1.5px;
+}
+.contrib i {
+  display: block;
+  aspect-ratio: 1;
+  border-radius: 3px;
+  background: var(--bg-raised);
+}
+.contrib i[data-level='1'] {
+  background: color-mix(in oklab, var(--accent) 35%, var(--bg));
+}
+.contrib i[data-level='2'] {
+  background: color-mix(in oklab, var(--accent) 56%, var(--bg));
+}
+.contrib i[data-level='3'] {
+  background: color-mix(in oklab, var(--accent) 78%, var(--bg));
+}
+.contrib i[data-level='4'] {
+  background: var(--accent);
+}
+.contrib__hit--active i {
+  outline: 2px solid var(--fg);
+  outline-offset: -1px;
+}
+.contrib__foot {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 16px;
+  margin-top: 4px;
+  font-size: 12px;
+}
+.contrib__legend {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+.contrib__legend i {
+  width: 11px;
+}
+.contrib__legend i:first-of-type {
+  margin-left: 4px;
+}
+.contrib__legend i:last-of-type {
+  margin-right: 4px;
+}

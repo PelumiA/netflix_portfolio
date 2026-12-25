@@ -7,6 +7,7 @@ import VideoCard from '../components/VideoCard';
 import ShortCard from '../components/ShortCard';
 import Thumbnail from '../components/Thumbnail';
 import Comments from '../components/Comments';
+import ContributionGraph from '../components/ContributionGraph';
 import { useChannel } from '../app/ChannelContext';
 import { channel, playlists, shorts } from '../content/channel';
 import { videos } from '../content/videos';
@@ -122,6 +123,7 @@ function HomeTab({ views }: { views: (slug: string) => number | undefined }) {
           </div>
         </div>
       </section>
+      <ContributionGraph />
       {(['work', 'certs', 'side-projects'] as PlaylistId[]).map((id) => (
         <section key={id} className="channel__shelf">
           <h2>
