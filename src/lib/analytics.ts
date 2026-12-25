@@ -19,6 +19,7 @@ export type AnalyticsEvent =
   | 'search'
   | 'resume_download'
   | 'skip_ad'
+  | 'skip_intro'
   | 'short_view';
 
 export function track(event: AnalyticsEvent, params: Record<string, string | number | boolean | undefined> = {}) {
