@@ -28,7 +28,7 @@ const Player = forwardRef<PlayerHandle, { video: Video; onChapterChange?: (i: nu
   { video, onChapterChange },
   ref,
 ) {
-  if (video.media?.type === 'mp4') return <VideoPlayer ref={ref} video={video} />;
+  if (video.media?.type === 'mp4') return <VideoPlayer ref={ref} video={video} onChapterChange={onChapterChange} />;
   if (video.media?.type === 'youtube') return <EmbedPlayer ref={ref} video={video} />;
   if (video.media?.type === 'gif')
     return (
@@ -40,7 +40,10 @@ const Player = forwardRef<PlayerHandle, { video: Video; onChapterChange?: (i: nu
 });
 export default Player;
 
-const VideoPlayer = forwardRef<PlayerHandle, { video: Video }>(function VideoPlayer({ video }, ref) {
+const VideoPlayer = forwardRef<PlayerHandle, { video: Video; onChapterChange?: (i: number) => void }>(function VideoPlayer(
+  { video, onChapterChange },
+  ref,
+) {
   const el = useRef<HTMLVideoElement>(null);
   const times = chapterTimes(video);
   useImperativeHandle(ref, () => ({
@@ -62,6 +65,11 @@ const VideoPlayer = forwardRef<PlayerHandle, { video: Video }>(function VideoPla
         playsInline
         preload="metadata"
         onPlay={() => track('video_play', { slug: video.slug })}
+        onTimeUpdate={(e) => {
+          const now = e.currentTarget.currentTime;
+          // Seeking can land a hair before the requested time, so allow a little slack.
+          onChapterChange?.(Math.max(0, times.filter((t) => t <= now + 0.05).length - 1));
+        }}
       />
     </div>
   );

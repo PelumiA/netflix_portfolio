@@ -137,6 +137,7 @@ export const videos: Video[] = [
     icon: 'FaRunning',
     hue: 52,
     art: { style: 'splits' },
+    media: { type: 'mp4', src: '/media/myrox.mp4', poster: '/media/myrox.jpg' },
     tags: ['React', 'Vite', 'Data viz', 'Fitness'],
     summary: 'Paste your HYROX results and get a story of your race, card by card.',
     bullets: [
@@ -145,7 +146,14 @@ export const videos: Video[] = [
       'Shows places against that event’s field, and drops a card when the data for it is missing',
       'Tested against a real race, so the numbers have to match',
     ],
-    chapters: [{ label: 'Paste your splits' }, { label: 'Finding the hidden transition time' }, { label: 'Telling the story of the race' }],
+    chapters: [
+      { label: 'Open a race', t: 0 },
+      { label: 'Where the time went', t: 5.8 },
+      { label: 'Eight runs, lap by lap', t: 10.4 },
+      { label: 'Against the field', t: 14.7 },
+      { label: 'The hidden transition time', t: 19.2 },
+      { label: 'A card to share', t: 23.7 },
+    ],
     links: [{ label: 'Try MYROX', url: 'https://myrox-cc.vercel.app' }],
     playlist: 'side-projects',
   },
